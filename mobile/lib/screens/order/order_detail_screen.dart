@@ -78,9 +78,11 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             children: [
               const Icon(Icons.check_circle, color: AppTheme.success, size: 28),
               const SizedBox(width: 8),
-              Text(
-                'Pembayaran Lunas!',
-                style: GoogleFonts.inter(fontWeight: FontWeight.w800),
+              Expanded(
+                child: Text(
+                  'Pembayaran Lunas!',
+                  style: GoogleFonts.inter(fontWeight: FontWeight.w800),
+                ),
               ),
             ],
           ),

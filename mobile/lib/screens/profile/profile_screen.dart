@@ -110,9 +110,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           children: [
             const Icon(Icons.cloud_circle, color: AppTheme.primary, size: 28),
             const SizedBox(width: 8),
-            Text(
-              'Tentang ServerCloud',
-              style: GoogleFonts.inter(fontWeight: FontWeight.w800),
+            Expanded(
+              child: Text(
+                'Tentang ServerCloud',
+                style: GoogleFonts.inter(fontWeight: FontWeight.w800),
+              ),
             ),
           ],
         ),
