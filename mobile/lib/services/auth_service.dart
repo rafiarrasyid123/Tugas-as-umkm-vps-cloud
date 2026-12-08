@@ -183,46 +183,13 @@ class AuthService {
           'user': updatedUser,
         };
       } else {
-        // Fallback update lokal
-        final currentUser = await getSavedUser();
-        if (currentUser != null) {
-          final localUpdated = UserModel(
-            id: currentUser.id,
-            fullName: fullName,
-            email: currentUser.email,
-            role: currentUser.role,
-            phone: phone ?? currentUser.phone,
-            avatarUrl: imageFile != null ? imageFile.path : currentUser.avatarUrl,
-          );
-          await saveUser(localUpdated);
-          return {
-            'success': true,
-            'message': 'Profil berhasil diperbarui',
-            'user': localUpdated,
-          };
-        }
-        return {'success': false, 'message': data['message'] ?? 'Gagal memperbarui profil'};
-      }
-    } catch (e) {
-      // Fallback offline/local
-      final currentUser = await getSavedUser();
-      if (currentUser != null) {
-        final localUpdated = UserModel(
-          id: currentUser.id,
-          fullName: fullName,
-          email: currentUser.email,
-          role: currentUser.role,
-          phone: phone ?? currentUser.phone,
-          avatarUrl: imageFile != null ? imageFile.path : currentUser.avatarUrl,
-        );
-        await saveUser(localUpdated);
         return {
-          'success': true,
-          'message': 'Profil diperbarui di perangkat',
-          'user': localUpdated,
+          'success': false,
+          'message': data['message'] ?? 'Gagal memperbarui profil (HTTP ${response.statusCode})',
         };
       }
-      return {'success': false, 'message': 'Terjadi kesalahan: $e'};
+    } catch (e) {
+      return {'success': false, 'message': 'Terjadi kesalahan koneksi: $e'};
     }
   }
 }

@@ -13,7 +13,11 @@ const fileFilter = (
     "image/webp",
     "image/jpg",
   ];
-  if (allowedMimeTypes.includes(file.mimetype)) {
+  const isValidExt = /\.(jpe?g|png|webp)$/i.test(file.originalname || "");
+  if (
+    allowedMimeTypes.includes(file.mimetype) ||
+    (file.mimetype === "application/octet-stream" && isValidExt)
+  ) {
     cb(null, true);
   } else {
     cb(

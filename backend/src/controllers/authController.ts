@@ -161,18 +161,28 @@ export const updateProfile = async (req: Request, res: Response): Promise<any> =
     let avatarUrl: string | undefined = undefined;
 
     if (req.file) {
-      if (isCloudinaryConfigured) {
-        try {
-          const b64 = Buffer.from(req.file.buffer).toString("base64");
-          const dataURI = `data:${req.file.mimetype};base64,${b64}`;
-          const uploadResult = await cloudinary.uploader.upload(dataURI, {
-            folder: "servercloud-avatars",
-            resource_type: "image",
-          });
-          avatarUrl = uploadResult.secure_url;
-        } catch (uploadErr: any) {
-          console.warn("Cloudinary upload failed:", uploadErr.message);
-        }
+      if (!isCloudinaryConfigured) {
+        return res.status(500).json({
+          success: false,
+          message: "Konfigurasi Cloudinary belum tersedia di server",
+        });
+      }
+      try {
+        const b64 = Buffer.from(req.file.buffer).toString("base64");
+        const mimeType = req.file.mimetype === "application/octet-stream" ? "image/jpeg" : req.file.mimetype;
+        const dataURI = `data:${mimeType};base64,${b64}`;
+        const uploadResult = await cloudinary.uploader.upload(dataURI, {
+          folder: "servercloud-avatars",
+          resource_type: "image",
+        });
+        avatarUrl = uploadResult.secure_url;
+      } catch (uploadErr: any) {
+        console.error("Cloudinary upload failed:", uploadErr.message);
+        return res.status(500).json({
+          success: false,
+          message: "Gagal mengunggah foto profil ke Cloudinary",
+          error: uploadErr.message,
+        });
       }
     }
 
